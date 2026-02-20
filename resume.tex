@@ -1,0 +1,149 @@
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{tabularx}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-1pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small#4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+%----------HEADER----------
+\begin{center}
+    \textbf{\Huge \scshape Ritik Joshi} \\ \vspace{2pt}
+    \small Backend / Applied ML Engineer --- Real-time Systems \& Security \\ \vspace{1pt}
+    \small +91-9119022966 $|$ \href{mailto:mail.officialritik@gmail.com}{\underline{mail.officialritik@gmail.com}} $|$ 
+    \href{https://linkedin.com/in/your-url}{\underline{linkedin.com/in/your-url}} $|$
+    \href{https://github.com/OFF-rtk}{\underline{github.com/OFF-rtk}}
+\end{center}
+
+
+%-----------PROJECTS (FIRST)-----------
+\section{Sentinel Ecosystem}
+\small{Developed a real-time behavioral biometrics security platform that continuously verifies users during financial transactions without CAPTCHAs or MFA interruptions. Distributed 3-service architecture sharing a real-time state store (Redis) and persistence layer (PostgreSQL).} \\
+\vspace{2pt}
+\small{\textit{End-to-end: browser telemetry $\rightarrow$ streaming backend $\rightarrow$ online ML scoring $\rightarrow$ policy engine $\rightarrow$ user challenge $\rightarrow$ audited decision.}}
+
+  \resumeSubHeadingListStart
+
+    \resumeProjectHeading
+      {\textbf{Sentinel ML} $|$ \emph{Python, FastAPI, River, Redis} $|$ \href{https://github.com/OFF-rtk/sentinel-core}{\underline{GitHub}} $|$ \href{https://sentinel-core-5d4i.onrender.com}{\underline{Live API}}}{Oct 2025 -- Present}
+      \resumeItemListStart
+        \resumeItem{Prevented model poisoning by implementing a trust-gated online learning pipeline with transactional state rollback that discards attacker interaction data when a session is flagged.}
+        \resumeItem{Engineered a multi-signal risk engine that catches fraud even when attackers pass individual checks, by escalating the strongest threat across 4 independent detection layers (physics, typing anomaly, identity, context).}
+        \resumeItem{Processes $\sim$150 behavioral events/sec per session using optimistic locking (WATCH/MULTI/EXEC) to guarantee consistent risk updates under concurrent requests.}
+      \resumeItemListEnd
+
+    \resumeProjectHeading
+      {\textbf{Sentinel Auditor} $|$ \emph{Python, LangChain, Groq, Supabase} $|$ \href{https://github.com/OFF-rtk/sentinel-auditor}{\underline{GitHub}} $|$ \href{https://sentinel-auditor.vercel.app}{\underline{Dashboard}}}{Dec 2025 -- Present}
+      \resumeItemListStart
+        \resumeItem{Automated fraud investigations by implementing an AI agent pipeline with Redis-backed rate limiting and IP blacklisting that reads transaction logs, retrieves relevant company policies, and produces auditable ALLOW/BLOCK decisions.}
+        \resumeItem{Reduced inference costs by routing 90\% of traffic to a fast 8B model, escalating only low-confidence cases ($<$90\%) to a 70B reasoning model --- balancing speed ($<$200ms triage) with accuracy on edge cases.}
+        \resumeItem{Implemented a real-time SOC dashboard with a 3D threat globe, live event feed via WebSockets, and an agent decision replay graph so analysts can trace exactly why any transaction was flagged.}
+      \resumeItemListEnd
+
+    \resumeProjectHeading
+      {\textbf{Vault Treasury} $|$ \emph{NestJS, Next.js, TypeScript} $|$ \href{https://github.com/OFF-rtk/vault-treasury}{\underline{GitHub}} $|$ \href{https://vault-treasury.vercel.app}{\underline{Live App}}}{Nov 2025 -- Present}
+      \resumeItemListStart
+        \resumeItem{Implemented a full-stack treasury platform that enforced pre-execution authorization on 13 sensitive endpoints using a NestJS Guard that blocks high-risk requests pending biometric verification.}
+        \resumeItem{Engineered a challenge-response flow: when trust drops, users type a verification phrase instead of being logged out; the system retries the original request after verification completes.}
+        \resumeItem{Designed a behavioral telemetry pipeline that captures keystrokes and mouse movements at 150ms intervals and streams them to the ML engine without impacting page performance.}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+
+%-----------OPEN SOURCE-----------
+\section{Open Source Contributions}
+  \resumeSubHeadingListStart
+    \resumeProjectHeading
+      {\textbf{Decapsule (Python Execution Tracer)} $|$ \emph{Contributed production bug fixes (\href{https://github.com/decapsule/decapsule/pull/2}{\underline{merged PRs}})}}{Aug 2025}
+      \resumeItemListStart
+        \resumeItem{Resolved a state corruption bug where recursive function calls overwrote parent variables, causing incorrect execution traces.}
+        \resumeItem{Implemented a follow-up memory management fix that garbage-collects stale stack frames on function return, preventing leaks in long-running sessions.}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+
+%-----------TECHNICAL SKILLS (role-match order)-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Backend}{: FastAPI, NestJS, REST APIs, AuthN/AuthZ, Async Processing} \\
+     \textbf{Infrastructure}{: Redis, PostgreSQL, Docker, Supabase, CI/CD (GitHub Actions), pytest, Uptime Monitoring} \\
+     \textbf{Realtime}{: WebSockets, Event Streaming, Telemetry Pipelines} \\
+     \textbf{ML Systems}{: Online Anomaly Detection, Risk Scoring, RAG Pipelines, LLM Orchestration} \\
+     \textbf{Frontend}{: Next.js, React, Tailwind CSS, Framer Motion} \\
+     \textbf{Languages}{: Python, TypeScript, C++, SQL}
+    }}
+ \end{itemize}
+
+
+%-----------EDUCATION (LAST)-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Bipin Tripathi Kumaon Institute of Technology}{Dwarahat, India}
+      {Bachelor of Technology in Computer Science \& Engineering; CGPA: 7.7}{2024 -- 2028 (Expected)}
+      \resumeItemListStart
+        \resumeItem{Relevant Coursework: Data Structures \& Algorithms, Computer Organization \& Architecture.}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+
+%-------------------------------------------
+\end{document}
